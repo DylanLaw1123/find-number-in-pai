@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -65,10 +66,12 @@
     outline: none;
     transition: all .2s ease;
   }
+
   #searchInput:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(74,144,226,.15);
   }
+
   #searchInput:disabled {
     background: #f0f2f5;
     color: #a0a8b8;
@@ -86,6 +89,7 @@
     cursor: pointer;
     transition: all .2s ease;
   }
+
   #searchBtn:hover:not(:disabled) { background: #2e2e4a; }
   #searchBtn:disabled { opacity: .5; cursor: not-allowed; }
 
@@ -102,13 +106,15 @@
   .status-left { display: flex; align-items: center; gap: 10px; }
 
   .spinner {
-    width: 16px; height: 16px;
+    width: 16px;
+    height: 16px;
     border: 2px solid #dde3ec;
     border-top-color: var(--primary);
     border-radius: 50%;
     animation: spin .7s linear infinite;
     display: none;
   }
+
   .spinner.on { display: inline-block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -125,7 +131,7 @@
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
     height: 320px;
-    overflow-y: hidden; 
+    overflow-y: hidden;
   }
 
   .pi-stream-wrapper {
@@ -161,6 +167,7 @@
     margin-left: 2px;
     border-radius: 1px;
   }
+
   @keyframes blink { 50% { opacity: 0; } }
 
   .pi-stream .hl {
@@ -173,7 +180,11 @@
     animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: inline-block;
   }
-  @keyframes pop { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
 
   .bottom-result-card {
     display: none;
@@ -184,14 +195,14 @@
     padding: 20px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.03);
     animation: slideUp 0.4s ease;
-    display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
   }
+
   .bottom-result-card.on { display: flex; }
-  
+
   @keyframes slideUp {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
@@ -202,25 +213,30 @@
     flex-direction: column;
     gap: 4px;
   }
+
   .result-info .title {
     font-size: 0.85rem;
     color: var(--text-sub);
     font-weight: 500;
   }
+
   .result-info .value {
     font-size: 1.2rem;
     font-weight: 700;
     color: var(--text-main);
   }
+
   .result-info .value span {
     color: var(--primary);
     font-family: 'Courier New', monospace;
     font-size: 1.4rem;
   }
+
   .result-info .meta {
     font-size: 0.85rem;
     color: var(--text-sub);
   }
+
   .result-info .meta b {
     color: var(--text-main);
     font-family: 'Courier New', monospace;
@@ -241,17 +257,23 @@
     cursor: pointer;
     transition: all .2s;
   }
+
   .btn-view-again:hover, .btn-copy:hover {
     background: #e2edf9;
   }
 
   .modal-overlay {
-    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: 20px; transition: opacity .3s ease;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity .3s ease;
   }
-  
+
   .modal-overlay.hidden { display: none !important; }
-  
+
   #termsOverlay {
     background: rgba(10, 20, 40, .6);
     backdrop-filter: blur(4px);
@@ -261,26 +283,68 @@
   #resultOverlay {
     background: transparent;
     z-index: 10000;
-    pointer-events: none; 
+    pointer-events: none;
   }
 
   .modal {
-    background: #fff; border-radius: 20px; width: 100%; max-width: 520px;
-    display: flex; flex-direction: column; box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
     pointer-events: auto;
   }
 
-  .modal-head { padding: 28px 32px 20px; border-bottom: 1px solid var(--border-color); }
-  .modal-head h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
-  .modal-head p { font-size: .9rem; color: var(--text-sub); }
-  
-  .modal-body { padding: 24px 32px; font-size: .95rem; color: #4a5b70; line-height: 1.8; max-height: 60vh; overflow-y: auto; }
-  .modal-body h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 10px; }
+  .modal-head {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .modal-head h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .modal-head p {
+    font-size: .9rem;
+    color: var(--text-sub);
+  }
+
+  .modal-body {
+    padding: 24px 32px;
+    font-size: .95rem;
+    color: #4a5b70;
+    line-height: 1.8;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .modal-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 20px 0 10px;
+  }
+
   .modal-body h3:first-child { margin-top: 0; }
   .modal-body ul { list-style: none; padding-left: 4px; }
-  .modal-body li { position: relative; padding-left: 18px; margin-bottom: 8px; }
-  .modal-body li::before { content: '•'; position: absolute; left: 2px; color: var(--primary); font-weight: 700; }
-  
+
+  .modal-body li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+  }
+
+  .modal-body li::before {
+    content: '•';
+    position: absolute;
+    left: 2px;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
   .disclaimer-box {
     background: #fff9e6;
     border: 1px solid #f0dfa0;
@@ -290,13 +354,47 @@
     color: #7a6a20;
     font-size: 0.9rem;
   }
+
   .disclaimer-box b { color: #d05050; }
 
-  .modal-agree { padding: 20px 32px; border-top: 1px solid var(--border-color); background: #fafcff; border-radius: 0 0 20px 20px; }
-  .agree-label { display: flex; align-items: flex-start; gap: 12px; font-size: .95rem; cursor: pointer; margin-bottom: 20px; }
-  .agree-label input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+  .modal-agree {
+    padding: 20px 32px;
+    border-top: 1px solid var(--border-color);
+    background: #fafcff;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .agree-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: .95rem;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+
+  .agree-label input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
   .modal-actions { display: flex; gap: 12px; }
-  .modal-actions button { flex: 1; padding: 14px 20px; font-size: 1rem; font-weight: 600; border-radius: 12px; border: none; cursor: pointer; transition: all .2s; }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
   .btn-agree { color: #fff; background: var(--text-main); }
   .btn-agree:disabled { opacity: .4; cursor: not-allowed; }
   .btn-decline { color: #d05050; background: #fdf2f2; }
@@ -309,17 +407,19 @@
     box-shadow: 0 12px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(255, 224, 102, 0.3);
     border-radius: 20px;
   }
-  
+
   .result-icon {
     font-size: 3rem;
     margin-bottom: 16px;
     animation: pop 0.5s ease;
   }
+
   .result-modal-content h2 {
     font-size: 1.6rem;
     color: var(--text-main);
     margin-bottom: 12px;
   }
+
   .result-highlight {
     font-family: 'Courier New', monospace;
     font-size: 1.2rem;
@@ -327,11 +427,13 @@
     font-weight: 500;
     margin-bottom: 24px;
   }
+
   .result-highlight span {
     font-size: 2.2rem;
     color: var(--primary);
     font-weight: 700;
   }
+
   .result-details {
     background: #f7f9fc;
     border: 1px solid var(--border-color);
@@ -345,6 +447,7 @@
     flex-direction: column;
     gap: 8px;
   }
+
   .result-details b {
     color: var(--text-main);
     font-family: 'Courier New', monospace;
@@ -352,13 +455,30 @@
   }
 
   .blocked-overlay {
-    position: fixed; inset: 0; background: rgba(255, 255, 255, .98);
-    display: none; align-items: center; justify-content: center; z-index: 10001; text-align: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, .98);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    text-align: center;
   }
+
   .blocked-overlay.on { display: flex; }
   .blocked-box h2 { font-size: 1.6rem; margin-bottom: 12px; }
-  .blocked-box button { margin-top: 20px; padding: 14px 36px; font-weight: 600; color: #fff; background: var(--text-main); border: none; border-radius: 12px; cursor: pointer; }
-  
+
+  .blocked-box button {
+    margin-top: 20px;
+    padding: 14px 36px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--text-main);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
   .toast-tip {
     position: fixed;
     top: 24px;
@@ -374,6 +494,7 @@
     transition: opacity 0.3s;
     pointer-events: none;
   }
+
   .toast-tip.on { opacity: 1; }
 </style>
 </head>
@@ -401,19 +522,15 @@
     </div>
   </div>
 
-  <!-- 瀑布流数字区 -->
   <div class="pi-container" id="piContainer">
     <div class="pi-stream-wrapper">
-      <!-- 固定显示 3. -->
       <span class="pi-prefix">3.</span>
-      <!-- 动态滚动数字 -->
       <div class="pi-stream" id="piStream">
         <span class="cursor" id="cursor"></span>
       </div>
     </div>
   </div>
 
-  <!-- 底部常驻结果卡片 -->
   <div class="bottom-result-card" id="bottomResultCard">
     <div class="result-info">
       <div class="title">找到啦！目标数字在小数点后第</div>
@@ -444,9 +561,13 @@
 
       <h3>二、免责声明</h3>
       <p>本工具按“现状”提供，不对因使用或无法使用本工具而产生的任何直接或间接损失承担责任。</p>
-      
+
       <div class="disclaimer-box">
-        <b>⚠️ 特别提醒：</b> 由于圆周率数字分布具有随机性，寻找长数字串（如 10 位以上）可能需要极长的时间，甚至可能使你的设备卡顿或风扇狂转。请谨慎操作。
+        <b>⚠️ 特别提醒：</b>
+        建议查找的数字串不要超过 <b>5 位数</b>。
+        数字串越长，寻找所需的时间通常越久。
+        超过 5 位数可能需要较长时间进行计算，
+        甚至可能导致设备卡顿或风扇高速运转，请谨慎操作。
       </div>
     </div>
     <div class="modal-agree">
@@ -498,25 +619,25 @@
   'use strict';
 
   const MAX_QUERY = 30;
-  const CHUNK_SIZE = 20000; 
-  const TYPE_SPEED = 50; 
+  const CHUNK_SIZE = 20000;
+  const TYPE_SPEED = 50;
 
   const $ = id => document.getElementById(id);
-  const inputEl     = $('searchInput');
-  const btnEl       = $('searchBtn');
-  const statusEl    = $('statusText');
-  const spinner     = $('spinner');
+  const inputEl = $('searchInput');
+  const btnEl = $('searchBtn');
+  const statusEl = $('statusText');
+  const spinner = $('spinner');
   const progressText = $('progressText');
   const scannedCount = $('scannedCount');
-  const streamEl    = $('piStream');
+  const streamEl = $('piStream');
   const piContainer = $('piContainer');
-  
+
   const termsOverlay = $('termsOverlay');
-  const agreeCheck   = $('agreeCheck');
-  const agreeBtn     = $('agreeBtn');
-  const declineBtn   = $('declineBtn');
+  const agreeCheck = $('agreeCheck');
+  const agreeBtn = $('agreeBtn');
+  const declineBtn = $('declineBtn');
   const blockedOverlay = $('blockedOverlay');
-  const retryBtn     = $('retryBtn');
+  const retryBtn = $('retryBtn');
 
   const resultOverlay = $('resultOverlay');
   const modalFirstPos = $('modalFirstPos');
@@ -530,14 +651,19 @@
   const persistentScannedCount = $('persistentScannedCount');
   const viewAgainBtn = $('viewAgainBtn');
   const copyResultBtn = $('copyResultBtn');
-  
+
   const toastTip = $('toastTip');
 
   let running = false;
   let lastResultData = null;
 
-  function setStatus(t) { statusEl.textContent = t || ''; }
-  function setSpinner(on) { spinner.classList.toggle('on', on); }
+  function setStatus(t) {
+    statusEl.textContent = t || '';
+  }
+
+  function setSpinner(on) {
+    spinner.classList.toggle('on', on);
+  }
 
   function showToast(msg) {
     toastTip.textContent = msg;
@@ -548,11 +674,11 @@
   async function startTypingScan(query) {
     return new Promise((resolve, reject) => {
       let currentCalcDigits = CHUNK_SIZE;
-      
+
       let totalComputed = 0;
       let totalRendered = 0;
-      
-      let computeBuffer = ''; 
+
+      let computeBuffer = '';
       let carry = '';
 
       streamEl.innerHTML = '<span class="cursor" id="cursor"></span>';
@@ -570,35 +696,50 @@
         setTimeout(() => {
           try {
             const calcLimit = currentCalcDigits + 20;
+
             let arctan5 = 0n;
             let term5 = 10n ** BigInt(calcLimit) / 5n;
-            let sign5 = 1n; let n5 = 1n;
+            let sign5 = 1n;
+            let n5 = 1n;
+
             while (term5 > 0n) {
               arctan5 += sign5 * term5 / n5;
-              term5 /= 25n; sign5 = -sign5; n5 += 2n;
+              term5 /= 25n;
+              sign5 = -sign5;
+              n5 += 2n;
             }
 
             let arctan239 = 0n;
             let term239 = 10n ** BigInt(calcLimit) / 239n;
-            let sign239 = 1n; let n239 = 1n;
+            let sign239 = 1n;
+            let n239 = 1n;
+
             while (term239 > 0n) {
               arctan239 += sign239 * term239 / n239;
-              term239 /= (239n * 239n); sign239 = -sign239; n239 += 2n;
+              term239 /= (239n * 239n);
+              sign239 = -sign239;
+              n239 += 2n;
             }
 
             let piBig = 4n * (4n * arctan5 - arctan239);
             let piStr = piBig.toString();
+
             if (piStr.length > 20) piStr = piStr.slice(0, -20);
-            if (piStr.length < currentCalcDigits + 1) piStr = '3' + piStr.padStart(currentCalcDigits, '0');
+
+            if (piStr.length < currentCalcDigits + 1) {
+              piStr = '3' + piStr.padStart(currentCalcDigits, '0');
+            }
 
             const chunk = piStr.slice(totalComputed + 1, currentCalcDigits);
+
             if (chunk.length > 0) {
               computeBuffer += chunk;
               totalComputed += chunk.length;
               currentCalcDigits += CHUNK_SIZE;
             }
-            
+
             computeNextChunk();
+
           } catch (e) {
             reject(e);
           }
@@ -621,35 +762,43 @@
 
           if (localIdx !== -1) {
             const firstHit = totalRendered + localIdx - carry.length + 1;
-            
+
             if (localIdx < carry.length) {
-              streamEl.innerHTML = streamEl.innerHTML.replace('<span class="cursor" id="cursor"></span>', '') + combined.replace(query, '<span class="hl">' + query + '</span>') + '<span class="cursor" id="cursor"></span>';
+              streamEl.innerHTML =
+                streamEl.innerHTML.replace('<span class="cursor" id="cursor"></span>', '') +
+                combined.replace(query, '<span class="hl">' + query + '</span>') +
+                '<span class="cursor" id="cursor"></span>';
+
             } else {
               const safeIdx = localIdx - carry.length;
               const safeBefore = str.slice(0, safeIdx);
               const safeMatch = str.slice(safeIdx, safeIdx + query.length);
               const safeAfter = str.slice(safeIdx + query.length);
-              
-              streamEl.innerHTML = streamEl.innerHTML.replace('<span class="cursor" id="cursor"></span>', '') + 
-                                   safeBefore + '<span class="hl">' + safeMatch + '</span>' + safeAfter + 
-                                   '<span class="cursor" id="cursor"></span>';
+
+              streamEl.innerHTML =
+                streamEl.innerHTML.replace('<span class="cursor" id="cursor"></span>', '') +
+                safeBefore + '<span class="hl">' + safeMatch + '</span>' + safeAfter +
+                '<span class="cursor" id="cursor"></span>';
             }
 
             piContainer.scrollTop = piContainer.scrollHeight;
-            
+
             totalRendered += take;
             scannedCount.textContent = totalRendered.toLocaleString();
 
             resolve({ firstHit, scanned: totalRendered });
             return;
+
           } else {
             let cursorStr = '<span class="cursor" id="cursor"></span>';
             let currentHTML = streamEl.innerHTML;
+
             if (currentHTML.endsWith(cursorStr)) {
-               currentHTML = currentHTML.slice(0, -cursorStr.length);
+              currentHTML = currentHTML.slice(0, -cursorStr.length);
             }
+
             streamEl.innerHTML = currentHTML + str + cursorStr;
-            
+
             piContainer.scrollTop = piContainer.scrollHeight;
 
             totalRendered += take;
@@ -677,22 +826,24 @@
     bottomResultCard.classList.remove('on');
 
     const raw = inputEl.value.trim();
+
     if (!raw) return setStatus('请输入数字串');
     if (!/^\d+$/.test(raw)) return setStatus('只能输入数字');
-    
+
     running = true;
     btnEl.disabled = false;
     btnEl.textContent = '停止计算';
     inputEl.disabled = true;
+
     setSpinner(true);
     setStatus('数字瀑布疯狂冲刷中…');
 
     try {
       const res = await startTypingScan(raw);
-      
+
       setSpinner(false);
       setStatus('目标已捕获！');
-      
+
       lastResultData = {
         query: raw,
         firstHit: res.firstHit,
@@ -712,6 +863,7 @@
     } catch (e) {
       setSpinner(false);
       setStatus(e.message === '用户取消' ? '已手动停止' : '计算异常');
+
     } finally {
       running = false;
       btnEl.disabled = false;
@@ -721,8 +873,10 @@
   }
 
   // 协议事件绑定
-  agreeCheck.addEventListener('change', () => { agreeBtn.disabled = !agreeCheck.checked; });
-  
+  agreeCheck.addEventListener('change', () => {
+    agreeBtn.disabled = !agreeCheck.checked;
+  });
+
   agreeBtn.addEventListener('click', () => {
     termsOverlay.classList.add('hidden');
     inputEl.disabled = false;
@@ -730,14 +884,14 @@
     setStatus('就绪');
     inputEl.focus();
   });
-  
+
   declineBtn.addEventListener('click', () => {
     termsOverlay.classList.add('hidden');
     blockedOverlay.classList.add('on');
     inputEl.disabled = true;
     btnEl.disabled = true;
   });
-  
+
   retryBtn.addEventListener('click', () => {
     blockedOverlay.classList.remove('on');
     termsOverlay.classList.remove('hidden');
@@ -764,6 +918,7 @@
   copyResultBtn.addEventListener('click', () => {
     if (lastResultData) {
       const text = `我在圆周率中找到了数字 "${lastResultData.query}"，它出现在小数点后第 ${lastResultData.firstHit} 位！`;
+
       navigator.clipboard.writeText(text).then(() => {
         showToast('结果已复制到剪贴板');
       }).catch(() => {
@@ -773,9 +928,14 @@
   });
 
   btnEl.addEventListener('click', doSearch);
+
   inputEl.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doSearch();
+    }
   });
+
   inputEl.addEventListener('input', () => {
     inputEl.value = inputEl.value.replace(/\D/g, '').slice(0, MAX_QUERY);
   });
@@ -785,3 +945,4 @@
 
 </body>
 </html>
+```
